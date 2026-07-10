@@ -1,13 +1,17 @@
 export function Footer() {
     return (
-        <footer className="py-5 min-h-[5rem] flex items-end justify-center relative   overflow-hidden">
-           
-            <p className="text-center px-4 text-neutral-600 dark:text-neutral-300 text-sm md:text-base w-full relative z-10">
-                <span className="dark:hidden">
-                    "Do the hard things- that&apos;s where the value is." <span className="font-light text-xs md:text-sm text-neutral-400">-Sangram</span>
+        <footer className="mt-10 sm:mt-14 pt-8 pb-10 relative overflow-hidden">
+            <div className="premium-divider mb-8" />
+            <p className="text-center px-4 text-neutral-500 dark:text-neutral-400 text-sm w-full relative z-10 max-w-lg mx-auto leading-relaxed">
+                <span className="dark:hidden italic">
+                    &ldquo;Do the hard things — that&apos;s where the value is.&rdquo;
                 </span>
-                <span className="hidden dark:inline">
-                    "Men are brave." <span className="font-light text-xs md:text-sm text-neutral-500">—Batman</span>
+                <span className="hidden dark:inline italic">
+                    &ldquo;It&apos;s not who I am underneath, but what I do that defines me.&rdquo;
+                </span>
+                <span className="block mt-2 text-[11px] uppercase tracking-[0.2em] text-[#c562fa]/70 dark:text-violet-400/70 not-italic font-medium">
+                    <span className="dark:hidden">— Sangram</span>
+                    <span className="hidden dark:inline">— Batman</span>
                 </span>
             </p>
         </footer>

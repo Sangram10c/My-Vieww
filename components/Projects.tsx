@@ -1,263 +1,149 @@
-// "use client";
-// import React from 'react';
-// import Link from 'next/link';
-// import { TbBrandNextjs, TbBrandReact, TbBrandTailwind, TbBrandTypescript, TbBrandFramerMotion, TbBrandPrisma, TbBrandMongodb, TbBrandRedux, TbBrandNodejs, TbDatabase, TbCloud, TbBrandGithub, TbExternalLink, TbCheck, TbBrandYoutube, TbChartBar } from "react-icons/tb";
-// import { SiExpress, SiSocketdotio, SiCloudinary, SiAxios } from "react-icons/si";
-// import { FaGlobe } from "react-icons/fa";
-// import { motion } from "motion/react";
-
-// const projects = [
-//     {
-//         title: "Om Jewellers",
-//         description: "Real-world jewellery dashboard and landing page; backend-connected",
-//         tech: ["Next.js", "React", "Framer Motion", "Tailwind CSS", "Backend Integration"],
-//         liveLink: "https://www.omjewellersjdp.com/",
-//         link1: "https://www.omjewellersjdp.com/",
-//         link2: "https://forms.omjewellersjdp.com/",
-//         bgUrl: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=1200&q=60",
-//         from: "#8a6d3b",
-//         to: "#f5e6c5"
-//     },
-//     {
-//         title: "Cracked Media",
-//         description: "AI-Powered platform where you can edit your images and compress your videos",
-//         tech: ["Next.js", "Neon DB", "Motion", "Tailwind CSS", "Prisma", "Cloudinary"],
-//         gitLink: "https://github.com/Priyanshu090803/cracked-media",
-//         liveLink: "https://cracked-media-1.vercel.app/home",
-//         bgUrl: "https://img.freepik.com/free-photo/view-3d-cinema-elements_23-2150720820.jpg",
-//         from: "#1d9679",
-//         to: "#899cb2"
-//     },
-//     {
-//         title: "Octoreal",
-//         description: "A Web development agency",
-//         tech: ["Next.js", "Tailwind CSS", "Cloudinary", "TypeScript", "Framer Motion"],
-//         liveLink: "https://octoreal.com/",
-//         bgUrl: "https://wallpapers.com/images/hd/dark-purple-and-black-plain-75znhgkjjxu552fr.jpg",
-//         from: "#111",
-//         to: "#f0f0f0"
-//     },
-//     {
-//         title: "H00man App",
-//         description: "A application where human connect with human",
-//         tech: ["React", "Tailwind", "Redux", "Axios", "Express", "MongoDb", "Websockets"],
-//         gitLink: "https://github.com/Priyanshu090803/Hooman_app",
-//         liveLink: "https://hooman-app.onrender.com/",
-//         bgUrl: "https://www.eusemfronteiras.com.br/wp-content/uploads/2019/04/77348807_m.jpg",
-//         from: "#102541",
-//         to: "#fcef8a"
-//     },
-//     {
-//         title: "Enpal Dashboard",
-//         description: "Real-world solar data via NREL API with a custom backend",
-//         tech: ["Next.js", "Tailwind CSS", "Recharts", "Prisma", "NREL Real-time API", "Prisma ORM"],
-//         gitLink: "https://github.com/Priyanshu090803/enpal-dashboard",
-//         liveLink: "https://enpal-dashboard-b5j3.vercel.app/",
-//         bgUrl: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=60",
-//         from: "#0ea15a",
-//         to: "#a7f3d0"
-//     },
-//     {
-//         title: "Youtube Clone",
-//         description: "YouTube clone using React",
-//         tech: ["React", "Tailwind", "Redux", "YouTube api", "Api polling", "Debouncing"],
-//         gitLink: "https://github.com/Priyanshu090803/YouTube-Clone",
-//         liveLink: "https://you-tube-clone-phi-seven.vercel.app/",
-//         bgUrl: "https://letsplays.b-cdn.net/wp-content/uploads/2014/10/youtube-iphone-app-logo.png",
-//         from: "#a00004",
-//         to: "#fb7190"
-//     }
-// ];
-
-// const TechIcon = ({ name }: { name: string }) => {
-//     const iconClass = "w-4 h-4";
-//     if (name.includes("Next.js")) return <TbBrandNextjs className={iconClass} />;
-//     if (name.includes("React")) return <TbBrandReact className={iconClass} />;
-//     if (name.includes("Tailwind")) return <TbBrandTailwind className={iconClass} />;
-//     if (name.includes("TypeScript")) return <TbBrandTypescript className={iconClass} />;
-//     if (name.includes("Motion") || name.includes("Framer")) return <TbBrandFramerMotion className={iconClass} />;
-//     if (name.includes("Prisma")) return <TbBrandPrisma className={iconClass} />;
-//     if (name.includes("Mongo")) return <TbBrandMongodb className={iconClass} />;
-//     if (name.includes("Redux")) return <TbBrandRedux className={iconClass} />;
-//     if (name.includes("Express")) return <SiExpress className={iconClass} />;
-//     if (name.includes("Neon")) return <TbDatabase className={iconClass} />;
-//     if (name.includes("Cloudinary")) return <SiCloudinary className={iconClass} />;
-//     if (name.includes("Recharts")) return <TbChartBar className={iconClass} />;
-//     if (name.includes("Axios")) return <SiAxios className={iconClass} />;
-//     if (name.includes("YouTube")) return <TbBrandYoutube className={iconClass} />;
-//     return <TbDatabase className={iconClass} />;
-// };
-
-// export function Projects() {
-//     return (
-//         <motion.div
-//             initial={{ opacity: 0, y: 20 }}
-//             whileInView={{ opacity: 1, y: 0 }}
-//             transition={{ duration: 0.5, ease: "easeOut" }}
-//             viewport={{ once: true }}
-//             className="w-full py-10 max-w-5xl mx-auto px-3"
-//         >
-//             <div className="mb-8 ">
-//                 <span className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Featured</span>
-//                 <h2 className="text-3xl md:text-4xl font-black text-neutral-700 dark:text-neutral-200">
-//                     Projects
-//                 </h2>
-//             </div>
-
-//             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-//                 {projects.map((project, index) => (
-//                     <div
-//                         key={index}
-//                         className="group rounded-2xl bg-white dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col"
-//                     >
-//                         {/* Image/Header Area */}
-//                         <div
-//                             className="h-40 w-full relative overflow-hidden"
-//                             style={{
-//                                 background: `linear-gradient(135deg, ${project.from}, ${project.to})`
-//                             }}
-//                         >
-//                             {/* Overlay Image if needed, or just use the gradient/image provided */}
-//                             <div
-//                                 className="absolute inset-0 bg-cover bg-center opacity-40 group-hover:opacity-50 transition-opacity duration-500 group-hover:scale-105"
-//                                 style={{ backgroundImage: `url(${project.bgUrl})` }}
-//                             />
-
-//                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-
-//                             <div className="absolute bottom-4 left-4 right-4 text-white">
-//                                 <h3 className="text-xl font-bold mb-1 shadow-black drop-shadow-md">{project.title}</h3>
-//                             </div>
-//                         </div>
-
-//                         {/* Content Area */}
-//                         <div className="p-4 flex flex-col flex-1">
-//                             <div className="flex justify-between items-start mb-3">
-//                                 <div className="flex gap-2">
-//                                     <Link href={project.liveLink} target="_blank" className="p-1.5 bg-neutral-100 dark:bg-neutral-800 rounded-full text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors">
-//                                         <FaGlobe className="w-4 h-4" />
-//                                     </Link>
-//                                     {project.gitLink && (
-//                                         <Link href={project.gitLink} target="_blank" className="p-1.5 bg-neutral-100 dark:bg-neutral-800 rounded-full text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors">
-//                                             <TbBrandGithub className="w-4 h-4" />
-//                                         </Link>
-//                                     )}
-//                                 </div>
-//                             </div>
-
-//                             <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-4 line-clamp-2 flex-1">
-//                                 {project.description}
-//                             </p>
-
-//                             <div className="space-y-3">
-//                                 <div>
-//                                     <p className="text-[10px] font-semibold text-neutral-500 dark:text-neutral-500 mb-2 uppercase tracking-wider">Technologies</p>
-//                                     <div className="flex flex-wrap gap-1.5">
-//                                         {project.tech.map((t, i) => (
-//                                             <div key={i} className="relative group/tech flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-[10px] font-medium text-neutral-600 dark:text-neutral-300 cursor-help">
-//                                                 <TechIcon name={t} />
-//                                                 <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-[10px] text-white bg-neutral-900/90 dark:bg-neutral-100/90 dark:text-neutral-900 rounded opacity-0 group-hover/tech:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10">
-//                                                     {t}
-//                                                 </span>
-//                                             </div>
-//                                         ))}
-//                                     </div>
-//                                 </div>
-
-//                                 <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
-//                                     <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-100/50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-medium">
-//                                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-//                                         All Systems Operational
-//                                     </div>
-
-//                                     <Link href={project.liveLink} target="_blank" className="text-[10px] font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 flex items-center gap-1 transition-colors">
-//                                         View Details <TbExternalLink className="w-3 h-3" />
-//                                     </Link>
-//                                 </div>
-//                             </div>
-//                         </div>
-//                     </div>
-//                 ))}
-//             </div>
-//         </motion.div>
-//     );
-// }
-
 "use client";
-import React from 'react';
-import Link from 'next/link';
-import { TbBrandNextjs, TbBrandReact, TbBrandTailwind, TbBrandTypescript, TbBrandFramerMotion, TbBrandPrisma, TbBrandMongodb, TbBrandRedux, TbBrandNodejs, TbDatabase, TbCloud, TbBrandGithub, TbExternalLink, TbCheck, TbBrandYoutube, TbChartBar } from "react-icons/tb";
-import { SiExpress, SiSocketdotio, SiCloudinary, SiAxios } from "react-icons/si";
+
+import Image from "next/image";
+import Link from "next/link";
+import {
+    TbBrandNextjs,
+    TbBrandReact,
+    TbBrandTailwind,
+    TbBrandTypescript,
+    TbBrandFramerMotion,
+    TbBrandPrisma,
+    TbBrandMongodb,
+    TbBrandRedux,
+    TbBrandNodejs,
+    TbDatabase,
+    TbBrandGithub,
+    TbExternalLink,
+    TbChartBar,
+} from "react-icons/tb";
+import { SiExpress, SiAxios, SiNestjs, SiPython } from "react-icons/si";
 import { FaGlobe } from "react-icons/fa";
 import { motion } from "motion/react";
+import { SectionHeader } from "./ui/section-header";
 
 const projects = [
     {
+        title: "AI Digital Twin Platform",
+        description: "Enterprise-grade AI platform for building intelligent knowledge assistants. Monorepo with NestJS backend, Next.js frontend, Prisma, JWT auth, and real-time WebSockets.",
+        tech: ["Next.js", "NestJS", "TypeScript", "Prisma", "React Query", "WebSockets"],
+        gitLink: "https://github.com/Sangram10c/AI-Digital-Twin-Platform",
+        liveLink: "https://github.com/Sangram10c/AI-Digital-Twin-Platform",
+        bgUrl: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85",
+        featured: true,
+    },
+    {
         title: "Smart Home Solutions",
-        description: "Smart Home Solutions is a responsive web app for exploring house designs with smart search, filters, and price prediction.",
-        tech: ["React", "Node.js", "Tailwind CSS", "Express", "MongoDB", "AWS"],
+        description: "Full-stack web app showcasing 100+ home designs with advanced filtering, search, and price prediction. REST APIs with MongoDB deployed on AWS.",
+        tech: ["React", "Node.js", "Express", "MongoDB", "Python", "AWS"],
         gitLink: "https://github.com/INFINITYASH3699/Opex-Home-Solution",
         liveLink: "https://opex-home-solutions.vercel.app/",
-        link1: "https://www.omjewellersjdp.com/",
-        link2: "https://forms.omjewellersjdp.com/",
-        bgUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMKa5UvRKBhlupwAO5-Xqkx-N5I-wVDDOjjQ&s",
-        from: "#8a6d3b",
-        to: "#f5e6c5"
+        bgUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
+        featured: true,
     },
     {
-        title: "Task-Generates-AI",
-        description: "An AI-powered web application that transforms feature ideas into actionable user stories and engineering tasks using Claude AI via OpenRouter.",
-        tech: ["React", "Node.js", "Tailwind CSS", "MongoDB", "Axios", "OpenRouter API"],
+        title: "Tasks Generator AI",
+        description: "AI-powered app that converts feature ideas into structured user stories and engineering tasks with a drag-and-drop interface.",
+        tech: ["React", "Node.js", "MongoDB", "Tailwind CSS", "OpenRouter API"],
         gitLink: "https://github.com/Sangram10c/Task-Generates-AI",
         liveLink: "https://task-generates-ai.vercel.app/",
-        bgUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw4nghetcZMREpUIANXhKP3379TPF7w4PQrA&s",
-        from: "#1d9679",
-        to: "#899cb2"
+        bgUrl: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=85",
+        featured: true,
     },
     {
-        title: "Smart-Bookmark",
-        description: "A beautiful, real-time bookmark manager built with Next.js 14 (App Router), Supabase (Auth + Database + Realtime), and Tailwind CSS.",
-        tech: ["Next.js", "Tailwind CSS", "Supabase", "TypeScript", "Node.js"],
+        title: "Smart Bookmark",
+        description: "Real-time bookmark manager with Next.js App Router, Supabase Auth, Database, and Realtime subscriptions.",
+        tech: ["Next.js", "Supabase", "TypeScript", "Tailwind CSS"],
         gitLink: "https://github.com/Sangram10c/Smart-Bookmark",
         liveLink: "https://smart-bookmark-gules-two.vercel.app/",
-        bgUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuoafcttrRY94mMGcD0jjkMO-VNm1uyVw6vw&s",
-        from: "#111",
-        to: "#f0f0f0"
+        bgUrl: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=85",
+        featured: true,
+    },
+    {
+        title: "Patient Pulse",
+        description: "Healthcare patient monitoring dashboard with a modern UI. Built with React, TypeScript, Vite, shadcn/ui, and Tailwind CSS for responsive clinical workflows.",
+        tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui"],
+        gitLink: "https://github.com/Sangram10c/xd-patient-pulse-fedeaefd",
+        liveLink: "https://lovable.dev/projects/f449b20d-3faa-4ab4-bc09-609553c93587",
+        bgUrl: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=85",
+        featured: true,
+    },
+    {
+        title: "PDF Annotation Mapper",
+        description: "Upload PDFs, draw bounding boxes for field mapping, and save annotations to MongoDB. Interactive PDF preview with react-pdf and Multer file uploads.",
+        tech: ["React", "Node.js", "Express", "MongoDB", "Multer"],
+        gitLink: "https://github.com/Sangram10c/pdf-annotation-mapper",
+        liveLink: "https://github.com/Sangram10c/pdf-annotation-mapper",
+        bgUrl: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=85",
+        featured: false,
+    },
+    {
+        title: "Book Review API",
+        description: "RESTful API for managing book reviews and users with JWT authentication, search functionality, and MongoDB persistence.",
+        tech: ["Node.js", "Express", "MongoDB", "JWT"],
+        gitLink: "https://github.com/Sangram10c/Book-Review-API",
+        liveLink: "https://github.com/Sangram10c/Book-Review-API",
+        bgUrl: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=85",
+        featured: false,
+    },
+    {
+        title: "Movie Explorer",
+        description: "Discover and explore movies with search, filtering, and a responsive React interface. Deployed live on Vercel.",
+        tech: ["React", "JavaScript", "REST API", "Vercel"],
+        gitLink: "https://github.com/Sangram10c/-Movie-Explorer-App",
+        liveLink: "https://movie-explorer-app-lime.vercel.app/",
+        bgUrl: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=85",
+        featured: false,
+    },
+    {
+        title: "Workflow Builder",
+        description: "Full-stack application for building intelligent AI-powered workflows with visual pipeline design.",
+        tech: ["React", "Node.js", "PostgreSQL", "FastAPI", "OpenAI API"],
+        gitLink: "https://github.com/Sangram10c/workflow-builder",
+        liveLink: "https://github.com/Sangram10c/workflow-builder",
+        bgUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
+        featured: false,
+    },
+    {
+        title: "Crypto Price Monitor",
+        description: "Real-time cryptocurrency price monitoring dashboard with live data feeds and interactive charts.",
+        tech: ["TypeScript", "React", "Node.js", "WebSockets"],
+        gitLink: "https://github.com/Sangram10c/real-time-cryptocurrency-price-monitoring",
+        liveLink: "https://github.com/Sangram10c/real-time-cryptocurrency-price-monitoring",
+        bgUrl: "https://images.unsplash.com/photo-1605792657660-596af9009e82?auto=format&fit=crop&w=1200&q=85",
+        featured: false,
+    },
+    {
+        title: "User Auth System",
+        description: "Secure authentication system with JWT, role-based access control, and protected API routes.",
+        tech: ["Node.js", "Express", "MongoDB", "JWT", "RBAC"],
+        gitLink: "https://github.com/Sangram10c/user-authentication-system",
+        liveLink: "https://github.com/Sangram10c/user-authentication-system",
+        bgUrl: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=85",
+        featured: false,
     },
     {
         title: "Discord Bot",
-        description: "A feature-rich Discord bot",
-        tech: ["Node.js", "Axios", "Express", "MongoDb", "Websockets", "Discord.js"],
+        description: "Feature-rich Discord bot with moderation, utility commands, and real-time event handling.",
+        tech: ["Node.js", "Discord.js", "MongoDB", "WebSockets"],
         gitLink: "https://github.com/Sangram10c/Discord",
         liveLink: "https://github.com/Sangram10c/Discord",
-        bgUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkjl17YVfgItrXFD36pnV0GQ6CNiD1-d787g&s",
-        from: "#102541",
-        to: "#fcef8a"
+        bgUrl: "https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?auto=format&fit=crop&w=1200&q=85",
+        featured: false,
     },
     {
-        title: "workflow-builder",
-        description: "A full-stack application for building intelligent workflows ",
-        tech: ["React.Js", "Tailwind CSS", "Node.js", "Express", "PostgreSQL","FastAPI", "OpenAI API"],
-        gitLink: "https://github.com/Sangram10c/workflow-builder",
-        liveLink: "https://github.com/Sangram10c/workflow-builder",
-        bgUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNOq6PIOUZvKlFRhXhwZOPDX0Ot-ISf-n2Xw&s",
-        from: "#0ea15a",
-        to: "#a7f3d0"
-    },
-    {
-        title: "Responsive-Internal-Landing-Page",
-        description: "A modern, responsive internal landing page ",
-        tech: ["React", "Tailwind","Vite","TypeScript"],
+        title: "Internal Landing Page",
+        description: "Modern, responsive internal landing page built with Vite and TypeScript for enterprise use.",
+        tech: ["React", "Vite", "TypeScript", "Tailwind"],
         gitLink: "https://github.com/Sangram10c/Responsive-Internal-Landing-Page",
         liveLink: "https://github.com/Sangram10c/Responsive-Internal-Landing-Page",
-        bgUrl: "https://feed.muzli.cloud/muzli_feed/wp-content/uploads/2019/04/14154433/Screen-Shot-2019-04-14-at-15.43.52-768x482.png",
-        from: "#a00004",
-        to: "#fb7190"
-    }
+        bgUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
+        featured: false,
+    },
 ];
 
 const TechIcon = ({ name }: { name: string }) => {
-    const iconClass = "w-4 h-4";
+    const iconClass = "w-3.5 h-3.5";
     if (name.includes("Next.js")) return <TbBrandNextjs className={iconClass} />;
     if (name.includes("React")) return <TbBrandReact className={iconClass} />;
     if (name.includes("Tailwind")) return <TbBrandTailwind className={iconClass} />;
@@ -267,128 +153,106 @@ const TechIcon = ({ name }: { name: string }) => {
     if (name.includes("Mongo")) return <TbBrandMongodb className={iconClass} />;
     if (name.includes("Redux")) return <TbBrandRedux className={iconClass} />;
     if (name.includes("Express")) return <SiExpress className={iconClass} />;
-    if (name.includes("Neon")) return <TbDatabase className={iconClass} />;
-    if (name.includes("Cloudinary")) return <SiCloudinary className={iconClass} />;
+    if (name.includes("NestJS")) return <SiNestjs className={iconClass} />;
+    if (name.includes("FastAPI") || name.includes("Python")) return <SiPython className={iconClass} />;
+    if (name.includes("Node")) return <TbBrandNodejs className={iconClass} />;
     if (name.includes("Recharts")) return <TbChartBar className={iconClass} />;
     if (name.includes("Axios")) return <SiAxios className={iconClass} />;
-    if (name.includes("YouTube")) return <TbBrandYoutube className={iconClass} />;
+    if (name.includes("Supabase")) return <TbDatabase className={iconClass} />;
     return <TbDatabase className={iconClass} />;
 };
 
 export function Projects() {
     return (
-        <div className="w-full py-10 max-w-5xl mx-auto px-3">
-            <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                className="mb-8"
-            >
-                <span className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Featured</span>
-                <h2 className="text-3xl md:text-4xl font-black text-neutral-700 dark:text-neutral-200">
-                    Projects
-                </h2>
-            </motion.div>
+        <section className="w-full pt-4 sm:pt-6 pb-0">
+            <div className="premium-card px-4 sm:px-5 md:px-7 pt-4 sm:pt-5 md:pt-6 pb-4 overflow-hidden">
+                <div className="premium-shine" />
+                <SectionHeader
+                    label="Portfolio"
+                    title="Featured Projects"
+                    description="End-to-end applications spanning AI platforms, healthcare, document tooling, marketplaces, and real-time systems."
+                />
 
-            <motion.div 
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-100px" }}
-                variants={{
-                    visible: {
-                        transition: {
-                            staggerChildren: 0.15,
-                            delayChildren: 0.1
-                        }
-                    }
-                }}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
-                {projects.map((project, index) => (
-                    <motion.div
-                        key={index}
-                        variants={{
-                            hidden: { opacity: 0 },
-                            visible: { 
-                                opacity: 1,
-                                transition: {
-                                    duration: 1,
-                                    ease: "easeOut"
-                                }
-                            }
-                        }}
-                        className="group rounded-2xl bg-white dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col"
-                    >
-                        {/* Image/Header Area */}
-                        <div
-                            className="h-40 w-full relative overflow-hidden"
-                            style={{
-                                background: `linear-gradient(135deg, ${project.from}, ${project.to})`
-                            }}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {projects.map((project, index) => (
+                        <motion.article
+                            key={project.title}
+                            initial={{ opacity: 0, y: 12 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: "-40px" }}
+                            transition={{ duration: 0.4, delay: index * 0.04 }}
+                            className="group rounded-2xl pookie-inner-card dark:bg-neutral-900/40 overflow-hidden hover:shadow-xl hover:shadow-[#c562fa]/10 dark:hover:shadow-violet-900/10 hover:-translate-y-1 transition-all duration-300"
                         >
-                            {/* Overlay Image if needed, or just use the gradient/image provided */}
-                            <div
-                                className="absolute inset-0 bg-cover bg-center opacity-40 group-hover:opacity-50 transition-opacity duration-500 group-hover:scale-105"
-                                style={{ backgroundImage: `url(${project.bgUrl})` }}
-                            />
-
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-
-                            <div className="absolute bottom-4 left-4 right-4 text-white">
-                                <h3 className="text-xl font-bold mb-1 shadow-black drop-shadow-md">{project.title}</h3>
+                            <div className="relative h-36 sm:h-44 w-full overflow-hidden">
+                                <Image
+                                    src={project.bgUrl}
+                                    alt={`${project.title} banner`}
+                                    fill
+                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
+                                <div className="absolute bottom-0 left-0 right-0 p-4">
+                                    {project.featured && (
+                                        <span className="text-[10px] font-semibold uppercase tracking-wider text-violet-300 mb-1 block">
+                                            Featured
+                                        </span>
+                                    )}
+                                    <h3 className="text-lg font-semibold text-white drop-shadow-md leading-tight">
+                                        {project.title}
+                                    </h3>
+                                </div>
                             </div>
-                        </div>
 
-                        {/* Content Area */}
-                        <div className="p-4 flex flex-col flex-1">
-                            <div className="flex justify-between items-start mb-3">
-                                <div className="flex gap-2">
-                                    <Link href={project.liveLink} target="_blank" className="p-1.5 bg-neutral-100 dark:bg-neutral-800 rounded-full text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors">
-                                        <FaGlobe className="w-4 h-4" />
-                                    </Link>
-                                    {project.gitLink && (
-                                        <Link href={project.gitLink} target="_blank" className="p-1.5 bg-neutral-100 dark:bg-neutral-800 rounded-full text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors">
+                            <div className="p-3.5">
+                                <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-2.5 line-clamp-2 leading-relaxed">
+                                    {project.description}
+                                </p>
+
+                                <div className="flex flex-wrap gap-1.5 mb-2.5">
+                                    {project.tech.map((t) => (
+                                        <span
+                                            key={t}
+                                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md pookie-chip text-[10px] font-medium"
+                                        >
+                                            <TechIcon name={t} />
+                                            {t}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                <div className="flex items-center justify-between pt-2.5 border-t border-[#eadcf5] dark:border-neutral-800">
+                                    <div className="flex gap-1.5">
+                                        <Link
+                                            href={project.liveLink}
+                                            target="_blank"
+                                            className="min-h-10 min-w-10 flex items-center justify-center rounded-lg pookie-chip hover:bg-[#f3e8ff] dark:hover:bg-violet-950 hover:text-[#c562fa] dark:hover:text-violet-400 transition-colors"
+                                            aria-label="Live demo"
+                                        >
+                                            <FaGlobe className="w-4 h-4" />
+                                        </Link>
+                                        <Link
+                                            href={project.gitLink}
+                                            target="_blank"
+                                            className="min-h-10 min-w-10 flex items-center justify-center rounded-lg pookie-chip hover:bg-[#f3e8ff] dark:hover:bg-violet-950 hover:text-[#c562fa] dark:hover:text-violet-400 transition-colors"
+                                            aria-label="GitHub repository"
+                                        >
                                             <TbBrandGithub className="w-4 h-4" />
                                         </Link>
-                                    )}
-                                </div>
-                            </div>
-
-                            <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-4 line-clamp-2 flex-1">
-                                {project.description}
-                            </p>
-
-                            <div className="space-y-3">
-                                <div>
-                                    <p className="text-[10px] font-semibold text-neutral-500 dark:text-neutral-500 mb-2 uppercase tracking-wider">Technologies</p>
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {project.tech.map((t, i) => (
-                                            <div key={i} className="relative group/tech flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-[10px] font-medium text-neutral-600 dark:text-neutral-300 cursor-help">
-                                                <TechIcon name={t} />
-                                                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-[10px] text-white bg-neutral-900/90 dark:bg-neutral-100/90 dark:text-neutral-900 rounded opacity-0 group-hover/tech:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10">
-                                                    {t}
-                                                </span>
-                                            </div>
-                                        ))}
                                     </div>
-                                </div>
-
-                                <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
-                                    <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-100/50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-medium">
-                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                        All Systems Operational
-                                    </div>
-
-                                    <Link href={project.liveLink} target="_blank" className="text-[10px] font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 flex items-center gap-1 transition-colors">
-                                        View Details <TbExternalLink className="w-3 h-3" />
+                                    <Link
+                                        href={project.liveLink}
+                                        target="_blank"
+                                        className="text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-violet-600 dark:hover:text-violet-400 flex items-center gap-1 transition-colors"
+                                    >
+                                        View <TbExternalLink className="w-3 h-3" />
                                     </Link>
                                 </div>
                             </div>
-                        </div>
-                    </motion.div>
-                ))}
-            </motion.div>
-        </div>
+                        </motion.article>
+                    ))}
+                </div>
+            </div>
+        </section>
     );
 }

@@ -80,7 +80,7 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
@@ -119,9 +119,12 @@
   }
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-stack;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
   }
 }
 .scrollbar-hide::-webkit-scrollbar {
@@ -130,4 +133,157 @@
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.premium-card {
+  @apply relative rounded-2xl border backdrop-blur-2xl overflow-hidden
+    border-[#e8dcf5]/90 dark:border-white/[0.08]
+    bg-gradient-to-b from-white/95 via-[#fffeff]/90 to-[#f6effb]/85
+    dark:from-black/80 dark:via-black/50 dark:to-black/30
+    shadow-[0_8px_40px_-12px_rgba(197,98,250,0.18),0_2px_8px_-2px_rgba(0,0,0,0.04)]
+    dark:shadow-[0_8px_48px_-12px_rgba(139,92,246,0.12),0_4px_24px_-4px_rgba(0,0,0,0.5)]
+    ring-1 ring-inset ring-white/60 dark:ring-white/[0.06]
+    transition-shadow duration-500;
+}
+
+.premium-card:hover {
+  @apply shadow-[0_12px_48px_-12px_rgba(197,98,250,0.24),0_4px_12px_-4px_rgba(0,0,0,0.06)]
+    dark:shadow-[0_12px_56px_-12px_rgba(139,92,246,0.18),0_8px_32px_-8px_rgba(0,0,0,0.55)];
+}
+
+.premium-shine {
+  @apply pointer-events-none absolute inset-x-0 top-0 h-px
+    bg-gradient-to-r from-transparent via-[#c562fa]/50 to-transparent
+    dark:via-violet-400/40;
+}
+
+.premium-label {
+  @apply inline-flex items-center gap-2 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em]
+    text-[#c562fa] dark:text-violet-400;
+}
+
+.premium-label::before {
+  content: "";
+  @apply w-1.5 h-1.5 rounded-full bg-gradient-to-br from-[#c562fa] to-purple-500
+    dark:from-violet-400 dark:to-purple-500 shadow-[0_0_8px_rgba(197,98,250,0.6)];
+}
+
+.premium-inner {
+  @apply rounded-xl border border-[#ebe0f5]/80 bg-white/50 backdrop-blur-sm
+    dark:border-white/[0.07] dark:bg-white/[0.03]
+    ring-1 ring-inset ring-white/40 dark:ring-white/[0.04]
+    transition-all duration-300;
+}
+
+.premium-inner:hover {
+  @apply border-[#c562fa]/25 dark:border-violet-500/25
+    shadow-[0_4px_20px_-6px_rgba(197,98,250,0.15)]
+    dark:shadow-[0_4px_24px_-6px_rgba(139,92,246,0.12)];
+}
+
+.premium-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-xl text-sm font-semibold
+    bg-gradient-to-r from-[#c562fa] via-purple-600 to-[#a855f7]
+    hover:from-[#b855f0] hover:via-purple-500 hover:to-[#9333ea]
+    text-white shadow-lg shadow-[#c562fa]/30 hover:shadow-[#c562fa]/45
+    ring-1 ring-inset ring-white/20
+    hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200;
+}
+
+.premium-btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-xl text-sm font-semibold
+    bg-white/70 dark:bg-white/[0.05] text-neutral-800 dark:text-white
+    border border-[#ebe0f5]/90 dark:border-white/10
+    hover:border-[#c562fa]/40 dark:hover:border-violet-500/40
+    hover:bg-[#f3e8ff]/60 dark:hover:bg-violet-950/30
+    backdrop-blur-sm ring-1 ring-inset ring-white/50 dark:ring-white/[0.05]
+    hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200;
+}
+
+.premium-stat {
+  @apply relative overflow-hidden rounded-2xl border border-[#ebe0f5]/80 dark:border-white/[0.07]
+    backdrop-blur-sm ring-1 ring-inset ring-white/50 dark:ring-white/[0.04]
+    hover:-translate-y-1 hover:shadow-xl hover:shadow-[#c562fa]/10
+    dark:hover:shadow-violet-500/10 transition-all duration-300;
+}
+
+.premium-skill-tile {
+  @apply relative rounded-md sm:rounded-lg aspect-square flex items-center justify-center
+    bg-white/80 dark:bg-white/[0.04] backdrop-blur-sm
+    border border-[#eadcf5]/70 dark:border-white/[0.08]
+    ring-1 ring-inset ring-white/60 dark:ring-white/[0.04]
+    hover:border-[#c562fa]/35 dark:hover:border-violet-500/35
+    hover:shadow-[0_4px_16px_-4px_rgba(197,98,250,0.2)]
+    dark:hover:shadow-[0_4px_20px_-4px_rgba(139,92,246,0.15)]
+    transition-all duration-200;
+}
+
+.premium-divider {
+  @apply h-px bg-gradient-to-r from-transparent via-[#eadcf5] to-transparent
+    dark:via-white/10;
+}
+
+.pookie-inner-card {
+  @apply rounded-2xl border border-[#ebe0f5]/90 bg-[#fffcff]/90 backdrop-blur-sm
+    dark:border-white/[0.08] dark:bg-white/[0.03]
+    ring-1 ring-inset ring-white/40 dark:ring-white/[0.04];
+}
+
+.pookie-chip {
+  @apply border border-[#eadcf5] bg-[#faf5fd] text-neutral-600
+    dark:border-neutral-700/60 dark:bg-neutral-800/80 dark:text-neutral-300;
+}
+
+.pookie-meta {
+  @apply bg-[#faf5fd] border border-[#ebe0f5] text-neutral-500
+    dark:bg-neutral-800/60 dark:border-neutral-700/50 dark:text-neutral-400;
+}
+
+.pookie-divider {
+  @apply bg-gradient-to-r from-transparent via-[#eadcf5] to-transparent
+    dark:via-neutral-800;
+}
+
+.pookie-stat-violet {
+  @apply bg-gradient-to-br from-[#f3e8ff] to-[#fdf4ff]
+    dark:from-violet-500/20 dark:to-purple-600/5;
+}
+
+.pookie-stat-lilac {
+  @apply bg-gradient-to-br from-[#ede9fe] to-[#f5f3ff]
+    dark:from-blue-500/20 dark:to-cyan-600/5;
+}
+
+.pookie-stat-pink {
+  @apply bg-gradient-to-br from-[#fae8ff] to-[#fdf2f8]
+    dark:from-emerald-500/20 dark:to-teal-600/5;
+}
+
+.pookie-stat-rose {
+  @apply bg-gradient-to-br from-[#fce7f3] to-[#fff1f2]
+    dark:from-amber-500/20 dark:to-orange-600/5;
+}
+
+.pookie-intro-card {
+  @apply relative rounded-2xl border border-[#ebe0f5]/90 dark:border-white/[0.08]
+    bg-gradient-to-b from-white/95 via-[#fffeff]/90 to-[#f3e8ff]/40
+    dark:from-black/70 dark:via-black/55 dark:to-violet-950/15
+    backdrop-blur-2xl
+    shadow-[0_12px_48px_-16px_rgba(197,98,250,0.22)]
+    dark:shadow-[0_12px_56px_-16px_rgba(139,92,246,0.15)]
+    ring-1 ring-inset ring-white/50 dark:ring-white/[0.06];
+}
+
+.pookie-exp-featured {
+  @apply border-[#ddd0f5] bg-gradient-to-br from-[#faf5fd] via-[#fffeff] to-[#f3e8ff]
+    dark:border-violet-500/20 dark:from-violet-600/20 dark:via-purple-600/5 dark:to-transparent;
+}
+
+.pookie-exp-card {
+  @apply border-[#ebe0f5] bg-gradient-to-br from-[#fffeff] to-[#f8f2fc]
+    dark:border-neutral-800/70 dark:from-blue-600/15 dark:to-transparent;
+}
+
+::selection {
+  background-color: oklch(0.7 0.15 300 / 0.25);
 }
