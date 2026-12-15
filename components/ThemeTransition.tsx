@@ -1,51 +1,48 @@
 "use client";
-import { useEffect, useState, useRef } from "react";
-import { useTheme } from "next-themes";
-import { motion, AnimatePresence } from "motion/react";
-import Image from "next/image";
+
+import { useEffect } from "react";
+
+export function toggleBat() {
+  const root = document.documentElement;
+  root.toggleAttribute("data-bat");
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  document.querySelector(".bat-transition")?.animate(
+    [
+      { transform: "scale(.1)", opacity: 0 },
+      { transform: "scale(1)", opacity: 1, offset: 0.22 },
+      { transform: "scale(12)", opacity: 1, offset: 0.7 },
+      { transform: "scale(20)", opacity: 0 },
+    ],
+    { duration: 950, easing: "cubic-bezier(.45,0,.55,1)" },
+  );
+}
 
 export function ThemeTransition() {
-    const { theme, resolvedTheme } = useTheme();
-    const [showBat, setShowBat] = useState(false);
-    const isFirstRender = useRef(true);
-
-    useEffect(() => {
-        // Skip animation on first render
-        if (isFirstRender.current) {
-            isFirstRender.current = false;
-            return;
-        }
-
-        // Trigger animation on theme change
-        setShowBat(true);
-        const timeout = setTimeout(() => setShowBat(false), 1100);
-        return () => clearTimeout(timeout);
-    }, [theme, resolvedTheme]);
-
-    return (
-        <AnimatePresence mode="wait">
-            {showBat && (
-                <motion.div
-                    key="bat-transition"
-                    initial={{ x: "100vw", y: "-10vh" }}
-                    animate={{ x: "-10vw", y: "110vh" }}
-                    exit={{ opacity: 0 }}
-                    transition={{
-                        duration: 1,
-                        ease: "linear"
-                    }}
-                    className="fixed top-0 right-0 z-[9999] pointer-events-none"
-                >
-                    <Image
-                        src="/bat2.svg"
-                        alt="Theme transition"
-                        width={80}
-                        height={80}
-                        className="w-16 h-16 dark:invert"
-                        style={{ transform: "rotate(135deg)" }}
-                    />
-                </motion.div>
-            )}
-        </AnimatePresence>
-    );
+  useEffect(() => {
+    const code = [
+      "arrowup",
+      "arrowup",
+      "arrowdown",
+      "arrowdown",
+      "arrowleft",
+      "arrowright",
+      "arrowleft",
+      "arrowright",
+      "b",
+      "a",
+    ];
+    let i = 0;
+    function check(e: KeyboardEvent) {
+      if ((e.target as Element)?.closest("input,textarea,[contenteditable]") || e.repeat) return;
+      const key = e.key.toLowerCase();
+      i = key === code[i] ? i + 1 : key === code[0] ? 1 : 0;
+      if (i === code.length) {
+        i = 0;
+        toggleBat();
+      }
+    }
+    document.addEventListener("keydown", check);
+    return () => document.removeEventListener("keydown", check);
+  }, []);
+  return <div className="bat-transition" aria-hidden />;
 }

@@ -1,88 +1,147 @@
 "use client";
 
-import Link from 'next/link';
-import ThemeToggle from './ui/theme-toggle';
-import { useState } from 'react';
-import { TbMenu2, TbX } from 'react-icons/tb';
-import { motion, AnimatePresence } from 'motion/react';
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "./scene/preferences";
+import ThemeToggle from "./ui/theme-toggle";
+import { Magnetic, Roll } from "./ui/Magnetic";
+import Wordmark from "./Wordmark";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const links = [
+  ["experience", "Experience"],
+  ["projects", "Projects"],
+  ["skills", "Tech stack"],
+  ["about", "About"],
+  ["playground", "Playground"],
+  ["contact", "Contact"],
+];
 
-  const navLinks = [
-    { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'About', href: '#about' },
-    { name: 'Education', href: '#education' },
-    { name: 'Contact', href: '#contact' },
-  ];
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const targets = links.map(([id]) => document.getElementById(id)).filter((t) => t !== null);
+    function update() {
+      header.current?.classList.toggle("scrolled", window.scrollY > 20);
+      const last = targets.filter((t) => t.getBoundingClientRect().top <= innerHeight * 0.4).pop();
+      setActive(
+        window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4
+          ? "contact"
+          : last?.id || "",
+      );
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const desktop = matchMedia("(min-width: 901px)");
+    const close = () => setOpen(false);
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        close();
+        toggle.current?.focus();
+      }
+    };
+    document.body.classList.add("menu-open");
+    const rest = document.querySelectorAll<HTMLElement>("main,footer");
+    rest.forEach((el) => (el.inert = true));
+    desktop.addEventListener("change", close);
+    window.addEventListener("keydown", escape);
+    return () => {
+      rest.forEach((el) => (el.inert = false));
+      document.body.classList.remove("menu-open");
+      desktop.removeEventListener("change", close);
+      window.removeEventListener("keydown", escape);
+    };
+  }, [open]);
 
   return (
-    <nav className='z-50 w-full h-14 flex justify-center sticky top-0 font-stack supports-[padding:max(0px)]:pt-[env(safe-area-inset-top)]
-      border-b border-[#ebe0f5]/80 dark:border-white/[0.06]
-      bg-[#fdfcff]/80 dark:bg-black/85 backdrop-blur-2xl
-      shadow-[0_1px_0_0_rgba(255,255,255,0.5)_inset] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset]'>
-
-      <div className='absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#c562fa]/30 to-transparent dark:via-violet-500/25 pointer-events-none' />
-
-      <div className='w-full max-w-6xl px-3 sm:px-4 md:px-8 lg:px-12 flex justify-between items-center relative'>
-
-        <Link href="#" className="text-sm font-bold tracking-tight text-neutral-800 dark:text-neutral-100 hover:text-[#c562fa] dark:hover:text-violet-400 transition-colors py-2">
-          SC<span className="text-[#c562fa] dark:text-violet-400">.</span>
-        </Link>
-
-        <div className='hidden lg:flex gap-1 items-center'>
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className='px-3 py-1.5 text-[11px] uppercase tracking-[0.15em] text-neutral-500 dark:text-neutral-400 hover:text-[#c562fa] dark:hover:text-violet-300 transition-colors rounded-lg hover:bg-[#f3e8ff]/80 dark:hover:bg-white/[0.06]'
-            >
-              {link.name}
-            </Link>
+    <header
+      className="topbar"
+      ref={header}
+      data-open={open}
+      onClick={(e) => {
+        if ((e.target as Element).closest("a")) setOpen(false);
+      }}
+    >
+      <div className="wrap flex items-center justify-between relative">
+        <Wordmark />
+        <nav className="main-links" aria-label="Main navigation">
+          {links.slice(0, -1).map(([id, name]) => (
+            <Magnetic key={id} href={"#" + id} aria-current={active === id ? "location" : undefined}>
+              <Roll>{name}</Roll>
+              {id === "playground" && (
+                <span className="spark" aria-hidden>
+                  ✦
+                </span>
+              )}
+            </Magnetic>
           ))}
-          <div className="ml-2">
-            <ThemeToggle />
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1 lg:hidden">
+        </nav>
+        <div className="flex items-center gap-3">
           <ThemeToggle />
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className='min-h-11 min-w-11 flex items-center justify-center hover:bg-[#f3e8ff] dark:hover:bg-neutral-800 rounded-lg transition-colors'
-            aria-label="Toggle menu"
-            aria-expanded={isOpen}
+          <Magnetic
+            className="pill nav-contact"
+            href="#contact"
+            aria-current={active === "contact" ? "location" : undefined}
           >
-            {isOpen ? <TbX className="w-5 h-5" /> : <TbMenu2 className="w-5 h-5" />}
+            <Roll>Contact</Roll>
+            <ArrowUpRight />
+          </Magnetic>
+          <button
+            className="menu-button round"
+            aria-label={open ? "Close menu" : "Open menu"}
+            ref={toggle}
+            aria-controls="mobile-nav"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            <i />
+            <i />
           </button>
         </div>
       </div>
-
       <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className='absolute top-14 left-0 w-full bg-[#fdfcff]/98 dark:bg-black/95 backdrop-blur-xl border-b border-[#ebe0f5] dark:border-white/[0.06] lg:hidden flex flex-col py-2 shadow-xl max-h-[calc(100dvh-3.5rem)] overflow-y-auto'
+        {open && (
+          <motion.nav
+            key="menu"
+            id="mobile-nav"
+            aria-label="Mobile navigation"
+            data-lenis-prevent
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: reduce ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className='min-h-12 flex items-center py-3 px-5 text-sm uppercase tracking-wider text-neutral-600 dark:text-neutral-300 hover:bg-[#f3e8ff] dark:hover:bg-violet-950/30 hover:text-[#c562fa] dark:hover:text-violet-400 transition-colors active:bg-[#f3e8ff] dark:active:bg-violet-950/40'
-                onClick={() => setIsOpen(false)}
-              >
-                {link.name}
-              </Link>
+            {links.map(([id, name], i) => (
+              <a key={id} href={"#" + id}>
+                <motion.span
+                  initial={{ y: "110%" }}
+                  animate={{ y: "0%" }}
+                  transition={{
+                    duration: reduce ? 0 : 0.5,
+                    delay: reduce ? 0 : 0.1 + i * 0.055,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <small className="mono">0{i + 1}</small>
+                  {name}
+                </motion.span>
+              </a>
             ))}
-          </motion.div>
+            <div className="kicker">IVAR — Beyond the Code</div>
+          </motion.nav>
         )}
       </AnimatePresence>
-    </nav>
+      <div className="progress" aria-hidden />
+    </header>
   );
-};
-
-export default Navbar;
+}
