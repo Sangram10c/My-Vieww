@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
-import { Html } from "@react-three/drei/web/Html";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { OrbitControls } from "@react-three/drei/core/OrbitControls";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
-import { Color, MathUtils, type Group, type ShaderMaterial } from "three";
+import { Color, MathUtils, Vector3, type Group, type ShaderMaterial } from "three";
 import { modules } from "../Playground";
 import { Network } from "./Network";
 import type { StageProps } from "./Stage";
@@ -116,59 +115,89 @@ function Core({
   );
 }
 
-function ModuleModel({i,active,tint}: {i: number;active:boolean;tint:string}) {
-  const metal = <meshStandardMaterial
-    color={active ? tint : "#c3bfef"} metalness={.56} roughness={.26}
-    emissive={tint} emissiveIntensity={active ? .48 : .06}
-  />;
-  if(i===0) return <>
-    <mesh>
-      <boxGeometry args={[.8,.6,.12]}/>
-      {metal}
-    </mesh>
-    <mesh position={[0,-.05,.066]}>
-      <planeGeometry args={[.68,.39]}/>
-      <meshBasicMaterial color="#191831"/>
-    </mesh>
-    {[-1,0,1].map(n=><mesh key={n} position={[-.065 + .055*n, -.05 + n*.09,.07]}>
-      <boxGeometry args={[.45-.09*Math.abs(n),.04,.01]}/>
-      <meshBasicMaterial color={n===0?tint:"#ede9ff"}/>
-    </mesh>)}
-  </>;
-  if(i===1 || i===2) return <>{[-1,0,1].map(n=>(
-    <group key={n} position-y={.24*n}>
+function ModuleModel({ i, active, tint }: { i: number; active: boolean; tint: string }) {
+  const metal = (
+    <meshStandardMaterial
+      color={active ? tint : "#c3bfef"}
+      metalness={0.56}
+      roughness={0.26}
+      emissive={tint}
+      emissiveIntensity={active ? 0.48 : 0.06}
+    />
+  );
+  if (i === 0)
+    return (
+      <>
+        <mesh>
+          <boxGeometry args={[0.8, 0.6, 0.12]} />
+          {metal}
+        </mesh>
+        <mesh position={[0, -0.05, 0.066]}>
+          <planeGeometry args={[0.68, 0.39]} />
+          <meshBasicMaterial color="#191831" />
+        </mesh>
+        {[-1, 0, 1].map((n) => (
+          <mesh key={n} position={[-0.065 + 0.055 * n, -0.05 + n * 0.09, 0.07]}>
+            <boxGeometry args={[0.45 - 0.09 * Math.abs(n), 0.04, 0.01]} />
+            <meshBasicMaterial color={n === 0 ? tint : "#ede9ff"} />
+          </mesh>
+        ))}
+      </>
+    );
+  if (i === 1 || i === 2)
+    return (
+      <>
+        {[-1, 0, 1].map((n) => (
+          <group key={n} position-y={0.24 * n}>
+            <mesh>
+              {i === 1 ? (
+                <boxGeometry args={[0.72, 0.18, 0.54]} />
+              ) : (
+                <cylinderGeometry args={[0.34, 0.34, 0.18, 24]} />
+              )}
+              {metal}
+            </mesh>
+            {i === 1 && (
+              <mesh position={[-0.185, 0, 0.275]}>
+                <boxGeometry args={[0.17, 0.06, 0.01]} />
+                <meshBasicMaterial color="#252236" />
+              </mesh>
+            )}
+          </group>
+        ))}
+      </>
+    );
+  if (i === 3)
+    return (
+      <>
+        <mesh>
+          <sphereGeometry args={[0.1, 12, 10]} />
+          {metal}
+        </mesh>
+        {[-1, 1].map((side) => (
+          <group key={side} rotation-z={side < 0 ? Math.PI : 0}>
+            {[0.235, 0.415].map((r) => (
+              <mesh key={r} rotation-z={-0.97}>
+                <torusGeometry args={[r, 0.043, 8, 24, 1.94]} />
+                {metal}
+              </mesh>
+            ))}
+          </group>
+        ))}
+      </>
+    );
+  return (
+    <>
       <mesh>
-        {i===1 ? <boxGeometry args={[.72,.18,.54]}/> : <cylinderGeometry args={[.34,.34,.18,24]}/>}
+        <icosahedronGeometry args={[0.275]} />
         {metal}
       </mesh>
-      {i===1 && <mesh position={[-.185,0,.275]}>
-        <boxGeometry args={[.17,.06,.01]}/>
-        <meshBasicMaterial color="#252236"/>
-      </mesh>}
-    </group>
-  ))}</>;
-  if (i===3) return <>
-    <mesh>
-      <sphereGeometry args={[.1,12,10]}/>
-      {metal}
-    </mesh>
-    {[-1,1].map(side=><group key={side} rotation-z={side<0 ? Math.PI : 0}>
-      {[.235,.415].map(r=><mesh key={r} rotation-z={-.97}>
-        <torusGeometry args={[r,.043,8,24,1.94]}/>
-        {metal}
-      </mesh>)}
-    </group>)}
-  </>;
-  return <>
-    <mesh>
-      <icosahedronGeometry args={[.275]}/>
-      {metal}
-    </mesh>
-    <mesh>
-      <icosahedronGeometry args={[.46]}/>
-      <meshBasicMaterial color={tint} wireframe />
-    </mesh>
-  </>;
+      <mesh>
+        <icosahedronGeometry args={[0.46]} />
+        <meshBasicMaterial color={tint} wireframe />
+      </mesh>
+    </>
+  );
 }
 
 function Satellite({ i, lab, tint }: { i: number; lab: Settings; tint: string }) {
@@ -177,15 +206,40 @@ function Satellite({ i, lab, tint }: { i: number; lab: Settings; tint: string })
   const [hover, highlight] = useState(false);
   const active = lab.selected === i || hover;
   const phase = useRef(i * Math.PI * 0.4 + 0.19);
-  useFrame(({camera}, dt) => {
+  // Keep labels in the canvas container without mounting separate React roots
+  // each time someone jumps between the contact form and the hero.
+  const canvas = useThree((state) => state.gl.domElement);
+  const point = useMemo(() => new Vector3(), []);
+  const label = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = document.createElement("span");
+    el.className = "module-label";
+    el.textContent = modules[i][0];
+    canvas.parentElement?.appendChild(el);
+    label.current = el;
+    return () => {
+      el.remove();
+      label.current = null;
+    };
+  }, [canvas, i]);
+  useLayoutEffect(() => {
+    label.current?.classList.toggle("selected", active);
+  }, [active]);
+  useFrame(({ camera, size }, dt) => {
     const delta = Math.min(0.05, dt);
     if (!lab.paused) phase.current += delta * 0.074;
     const a = phase.current;
     node.current!.position.set(3.48 * Math.cos(a), 2.89 * Math.sin(a), 1.15 * Math.sin(a + 0.8));
+    if (label.current) {
+      node.current!.localToWorld(point.set(0, -0.72, 0)).project(camera);
+      const x = ((point.x + 1) * size.width) / 2;
+      const y = ((1 - point.y) * size.height) / 2;
+      label.current.style.transform = "translate3d(" + x + "px," + y + "px,0) translate(-50%,-50%)";
+    }
     shape.current!.quaternion.copy(camera.quaternion);
-    shape.current!.rotateX(i === 3 ? 0 : .26);
-    shape.current!.rotateY(i === 4 ? a * 4 : .42 * Math.sin(a * 4));
-    shape.current!.rotateZ(.13 * Math.cos(a * 5));
+    shape.current!.rotateX(i === 3 ? 0 : 0.26);
+    shape.current!.rotateY(i === 4 ? a * 4 : 0.42 * Math.sin(a * 4));
+    shape.current!.rotateZ(0.13 * Math.cos(a * 5));
     const scale = lab.paused
       ? Number(active) * 0.4 + 1
       : MathUtils.damp(shape.current!.scale.x, active ? 1.4 : 1, 9, delta);
@@ -194,7 +248,7 @@ function Satellite({ i, lab, tint }: { i: number; lab: Settings; tint: string })
   return (
     <group ref={node}>
       <group ref={shape}>
-        <ModuleModel i={i} tint={tint} active={active}/>
+        <ModuleModel i={i} tint={tint} active={active} />
       </group>
       <mesh
         onPointerEnter={() => highlight(true)}
@@ -206,9 +260,6 @@ function Satellite({ i, lab, tint }: { i: number; lab: Settings; tint: string })
         <sphereGeometry args={[0.58, 12, 12]} />
         <meshBasicMaterial visible={false} />
       </mesh>
-      <Html position={[0, -0.72, 0]} center zIndexRange={[5, 1]} style={{ pointerEvents: "none" }}>
-        <span className={"module-label" + (active ? " selected" : "")}>{modules[i][0]}</span>
-      </Html>
     </group>
   );
 }
@@ -255,6 +306,9 @@ export default function Lab({
     : ["#af85ff", "#658aff", "#5bd9f1", "#ee8add", "#7cf2c4"];
   const tint = gold ? "#f5c518" : palette[lab.selected];
   const ice = gold ? "#ffdf82" : light ? "#3a66dc" : "#68e1ff";
+  // After OrbitControls (-1), update the projection used by the labels
+  // before the scene draws. A paused drag may only render a single frame.
+  useFrame(({ camera }) => camera.updateMatrixWorld(), -0.5);
   useEffect(() => {
     orbit.current?.reset();
   }, [lab.reset]);

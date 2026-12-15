@@ -137,11 +137,11 @@
 }
 .code-stack {
   position: absolute;
-  width: 33%;
+  width: min(32%, 230px);
   right: 12%;
   color: var(--ink);
   aspect-ratio: 200/144;
-  top: 54%;
+  top: 51%;
   translate: 0 -50%;
   perspective: 850px;
   pointer-events: none;
@@ -896,6 +896,19 @@
   }
 }
 @media (max-width: 960px) {
+  .code-stack {
+    max-width: 155px;
+  }
+  .company-links {
+    column-gap: 11px;
+  }
+  .company-links .text-link {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .company-links .text-link svg:last-child {
+    display: none;
+  }
   .work-card {
     grid-template-columns: 1fr;
   }
@@ -976,7 +989,8 @@
     right: 9%;
   }
   .count .commits {
-    top: 62%;
+    top: 26%;
+    width: 21%;
   }
   .build h2 {
     font-size: clamp(34px, 8vw, 46px);
@@ -1025,13 +1039,6 @@
     margin-block: 6px 10px;
     column-gap: 13px;
   }
-  .company-links .text-link {
-    font-size: 13px;
-    gap: 5px;
-  }
-  .company-links .text-link svg:last-child {
-    display: none;
-  }
   .role-art {
     height: clamp(168px, 51vw, 245px);
   }
@@ -1050,6 +1057,9 @@
   }
 }
 @media (max-width: 375px) {
+  .company-links {
+    column-gap: 10px;
+  }
   .tile {
     padding: 16px;
   }
@@ -1064,5 +1074,10 @@
   }
   .nucleus strong {
     font-size: 16px;
+  }
+}
+@media (max-width: 345px) {
+  .company-links .text-link svg:first-child {
+    display: none;
   }
 }

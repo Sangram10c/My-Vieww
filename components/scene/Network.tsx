@@ -58,7 +58,7 @@ export function Network({ paused, tint, ice }: { paused: boolean; tint: string; 
   const { points, lines, depth } = useMemo(() => graph(), []);
   useLayoutEffect(() => {
     const matrix = new Matrix4();
-    points.forEach(([x,y,z],i) => nodes.current!.setMatrixAt(i,matrix.makeTranslation(x,y,z)));
+    points.forEach(([x, y, z], i) => nodes.current!.setMatrixAt(i, matrix.makeTranslation(x, y, z)));
     nodes.current!.instanceMatrix.needsUpdate = true;
   }, [points]);
   const uniforms = useMemo(
@@ -88,9 +88,9 @@ export function Network({ paused, tint, ice }: { paused: boolean; tint: string; 
           depthWrite={false}
         />
       </lineSegments>
-      <instancedMesh ref={nodes} args={[undefined,undefined,points.length]}>
-        <sphereGeometry args={[.078,12,8]}/>
-        <meshStandardMaterial color={ice} emissive={ice} emissiveIntensity={.92} roughness={.28}/>
+      <instancedMesh ref={nodes} args={[undefined, undefined, points.length]}>
+        <sphereGeometry args={[0.078, 12, 8]} />
+        <meshStandardMaterial color={ice} emissive={ice} emissiveIntensity={0.92} roughness={0.28} />
       </instancedMesh>
     </group>
   );

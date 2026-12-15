@@ -26,7 +26,7 @@ function finePointer() {
   function move(e: PointerEvent) {
     if (e.pointerType !== "mouse") return;
     const target = e.target as Element;
-    if (target.closest("input,textarea,[contenteditable],.console")) {
+    if (target.closest("input,textarea,[contenteditable],.console,.inquiry")) {
       clear();
       return;
     }
@@ -150,16 +150,20 @@ function choreography() {
     });
   });
   gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((section) => {
+    // A deep link can start below several chapters. Leave those chapters
+    // visible instead of scheduling their entrance during the initial refresh.
+    if (section.getBoundingClientRect().bottom <= 0) return;
     const words = section.querySelectorAll(".reveal > span");
     const items = section.querySelectorAll("[data-rise]");
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: section, start: "top 93%", once: true },
+      scrollTrigger: { trigger: section, start: "top 93%" },
       defaults: { ease: "power3.out" },
     });
     if (words.length) tl.from(words, { yPercent: 112, rotation: 3, duration: 0.78, stagger: 0.065 }, 0);
     if (items.length) tl.from(items, { y: 32, opacity: 0, duration: 0.7, stagger: 0.08 }, 0.05);
   });
   gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
+    if (el.getBoundingClientRect().bottom <= 0) return;
     const counter = { v: 0 };
     const val = Number(el.dataset.count);
     gsap.to(counter, {

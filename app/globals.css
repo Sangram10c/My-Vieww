@@ -3,6 +3,7 @@
 @import "./hero.css";
 @import "./sections.css";
 @import "./playground.css";
+@import "./contact.css";
 
 @custom-variant dark (&:is(.dark *));
 @theme inline {
@@ -91,7 +92,9 @@ button:disabled {
   margin-inline: auto;
 }
 .chapter {
-  padding-block: clamp(54px, 6.3vw, 112px);
+  --chapter-padding: clamp(54px, 6.3vw, 112px);
+  padding-block: var(--chapter-padding);
+  scroll-margin-top: calc(20px - var(--chapter-padding));
   position: relative;
 }
 .in-view {

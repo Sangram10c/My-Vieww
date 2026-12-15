@@ -212,6 +212,12 @@
   min-height: 3.2em;
 }
 .module-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform: translate(-150%, -150%);
   font: 500 10px/1.2 var(--font-geist-mono);
   color: var(--fg);
   opacity: 0.8;
@@ -263,69 +269,7 @@
   pointer-events: auto;
 }
 
-/* Closing spread */
-.contact {
-  isolation: isolate;
-  overflow: clip;
-}
-.contact .wrap {
-  padding-block: clamp(60px, 7vw, 120px);
-}
-.contact h2 {
-  font-size: clamp(32px, 5.3vw, 94px);
-  margin: 36px 0 18px;
-  line-height: 1.06;
-}
-.contact .talk {
-  font-size: min(10.7vw, 190px);
-  font-weight: 600;
-  gap: 0.15em;
-  color: var(--ink);
-  line-height: 1.07;
-}
-.talk svg {
-  width: 0.92em;
-  height: 0.92em;
-  stroke-width: 1.3;
-  transition: transform 0.6s var(--ease);
-}
-.talk:hover svg {
-  transform: rotate(45deg);
-}
-.contact p {
-  max-width: 485px;
-  margin-top: 32px;
-}
-.contact-methods {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 28px;
-  margin-top: 30px;
-}
-.echo {
-  position: absolute;
-  width: 51%;
-  aspect-ratio: 1;
-  top: 50%;
-  right: -8%;
-  translate: 0 -50%;
-  z-index: -1;
-  perspective: 1000px;
-  pointer-events: none;
-  opacity: 0.68;
-  mask-image: linear-gradient(90deg, transparent 6%, #000 65%);
-}
-.echo .static-art {
-  background-image: url(/sculpture-2.webp);
-  transform: rotateY(23deg) rotate(-18deg);
-  animation: drift 14s ease-in-out alternate infinite var(--motion-state, paused);
-}
-@keyframes drift {
-  to {
-    transform: rotateY(-12deg) rotate(15deg) translateY(4%);
-  }
-}
+/* Footer */
 footer.wrap {
   display: flex;
   align-items: center;
@@ -440,27 +384,6 @@ footer .socials {
   }
   .lab-controls .round:first-of-type {
     margin: 0;
-  }
-  .contact h2 {
-    font-size: 7.65vw;
-    max-width: 10em;
-  }
-  .contact .talk {
-    font-size: 13vw;
-  }
-  .contact p {
-    margin-top: 20px;
-  }
-  .contact-methods {
-    font-size: 14px;
-    gap: 6px 20px;
-    justify-content: flex-start;
-  }
-  .echo {
-    width: 69%;
-    right: -29%;
-    top: 33%;
-    opacity: 0.45;
   }
   footer.wrap {
     display: grid;

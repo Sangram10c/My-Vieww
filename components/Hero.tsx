@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, Download, MapPin } from "lucide-react";
 import { SITE } from "@/lib/constants";
+import { BatmanToggle } from "./ThemeTransition";
 import { SocialLinks } from "./SocialLinks";
 import { Magnetic, Roll } from "./ui/Magnetic";
 import { Stage } from "./scene/Stage";
@@ -70,6 +71,7 @@ export default function Hero() {
               <MapPin size={14} />
               {SITE.location}
             </span>
+            <BatmanToggle />
           </div>
           <h1 aria-label={SITE.name}>
             {SITE.name

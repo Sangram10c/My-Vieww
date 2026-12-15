@@ -1,6 +1,37 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+
+function subscribeToBat(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributeFilter: ["data-bat"] });
+  return () => observer.disconnect();
+}
+
+export function BatmanToggle() {
+  const active = useSyncExternalStore(
+    subscribeToBat,
+    () => document.documentElement.hasAttribute("data-bat"),
+    () => false,
+  );
+  return (
+    <button
+      type="button"
+      className="bat-toggle"
+      role="switch"
+      aria-label="Batman mode"
+      aria-checked={active}
+      title={active ? "Exit Batman mode" : "Switch to Batman mode"}
+      onClick={toggleBat}
+    >
+      <span className="bat-toggle-face" aria-hidden>
+        <i />
+        <span>Batman</span>
+        <b />
+      </span>
+    </button>
+  );
+}
 
 export function toggleBat() {
   const root = document.documentElement;

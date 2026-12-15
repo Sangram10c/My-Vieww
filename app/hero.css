@@ -167,7 +167,7 @@
 }
 .hero-body {
   position: relative;
-  min-height: max(100svh, min(54vw, 960px), 660px);
+  min-height: max(100svh, 660px);
   display: grid;
   align-items: center;
   padding-block: var(--bar) calc(var(--bar) + 12px);
@@ -194,7 +194,8 @@
   width: fit-content;
   pointer-events: none;
 }
-.hero-copy a {
+.hero-copy a,
+.hero-copy button {
   pointer-events: auto;
 }
 .identity {
@@ -223,12 +224,75 @@
   scale: 1.13;
 }
 .place {
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 7px;
   color: var(--muted);
   padding-left: 20px;
   border-left: 1px solid color-mix(in srgb, var(--muted) 40%, transparent);
+}
+.bat-toggle {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+  border-radius: 40px;
+}
+.bat-toggle-face {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10px;
+  font-weight: 550;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 7px 10px 7px 12px;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
+  transition:
+    border-color 0.24s,
+    background 0.24s;
+}
+.bat-toggle:is(:hover, :focus-visible, [aria-checked="true"]) .bat-toggle-face {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+}
+.bat-toggle i {
+  width: 25px;
+  height: 14px;
+  mask: url(/bat1.svg) center/contain no-repeat;
+  background: currentColor;
+  transition: transform 0.35s var(--ease);
+}
+.bat-toggle:hover i {
+  transform: scale(1.13);
+}
+.bat-toggle b {
+  border-radius: 16px;
+  width: 25px;
+  padding: 3px;
+  background: color-mix(in srgb, var(--muted) 35%, transparent);
+  transition: background 0.25s;
+}
+.bat-toggle b:after {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--fg);
+  transition:
+    transform 0.4s var(--ease),
+    background 0.25s;
+}
+.bat-toggle[aria-checked="true"] b {
+  background: var(--ink);
+}
+.bat-toggle[aria-checked="true"] b:after {
+  transform: translateX(10px);
+  background: var(--bg);
 }
 .hero h1 {
   font-size: min(8.45vw, 151px);
@@ -453,6 +517,9 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 174 174' xmlns='http://www.w3.org/2000/svg' width='174' height='174'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23a)' opacity='1' d='M0 0h174v174H0z'/%3E%3C/svg%3E");
 }
 @media (max-width: 1100px) {
+  .bat-toggle-face span {
+    display: none;
+  }
   .hero-art {
     left: 49%;
     width: 59%;
@@ -467,6 +534,23 @@
   .main-links {
     left: 47%;
     font-size: 13px;
+  }
+}
+@media (min-width: 1101px) and (min-aspect-ratio: 19/10) {
+  .hero-art {
+    width: min(59.5%, 100svh);
+    left: 77%;
+    translate: -50% 0;
+  }
+  .hero h1 {
+    font-size: min(8.45vw, max(106px, 16svh), 151px);
+    margin-block: 26px 22px;
+  }
+  .hero-body {
+    padding-block: 100px;
+  }
+  .hero-actions {
+    margin-top: 28px;
   }
 }
 @media (max-width: 900px) {
@@ -556,13 +640,21 @@
     );
   }
   .identity {
-    gap: 14px;
+    gap: clamp(8px, 3vw, 14px);
+    width: 100%;
   }
   .avatar {
     width: 37px;
   }
   .place {
-    padding-left: 14px;
+    padding-left: clamp(8px, 3vw, 14px);
+  }
+  .bat-toggle {
+    margin-left: auto;
+  }
+  .bat-toggle-face {
+    gap: 6px;
+    padding: 7px 8px;
   }
   .hero .role {
     gap: 10px;
@@ -595,8 +687,8 @@
   .art-selector i {
     width: 15px;
   }
-  .socials a,
-  .socials button {
+  .hero-bottom .socials a,
+  .hero-bottom .socials button {
     width: 39px;
     height: 44px;
   }
@@ -615,7 +707,31 @@
     opacity: 0.4;
   }
 }
-@media (max-width: 460px) {
+@media (min-width: 375px) and (max-width: 460px) {
+  .art-selector b,
+  .art-selector i {
+    display: none;
+  }
+  .art-selector span {
+    letter-spacing: 0.04em;
+    font-size: 8.5px;
+  }
+}
+@media (max-width: 415px) {
+  .hero .identity {
+    font-size: clamp(9px, 2.48vw, 10px);
+    letter-spacing: 0.045em;
+    gap: 9px;
+  }
+  .identity .status,
+  .identity .place {
+    gap: 6px;
+  }
+  .identity .place {
+    padding-left: 9px;
+  }
+}
+@media (max-width: 374px) {
   .art-selector span {
     font-size: 0;
     gap: 0;
@@ -631,5 +747,29 @@
   .hero-actions .pill {
     padding-inline: 15px;
     font-size: 13px;
+  }
+}
+@media (max-width: 480px) and (max-height: 835px) {
+  .hero-art {
+    max-width: clamp(282px, 100svh - 330px - 26vw, 50svh);
+  }
+}
+@media (max-width: 345px) {
+  .hero .identity {
+    gap: 7px;
+  }
+  .identity .place svg {
+    display: none;
+  }
+  .bat-toggle-face {
+    gap: 4px;
+    padding: 6px;
+  }
+  .bat-toggle i {
+    width: 21px;
+  }
+  .hero-bottom .socials a,
+  .hero-bottom .socials button {
+    width: 36px;
   }
 }
