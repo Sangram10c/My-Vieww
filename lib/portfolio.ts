@@ -5,7 +5,7 @@ export const projects = [
       "Enterprise-grade AI platform for building intelligent knowledge assistants. Monorepo with NestJS backend, Next.js frontend, Prisma, JWT auth, and real-time WebSockets.",
     tech: ["Next.js", "NestJS", "TypeScript", "Prisma", "React Query", "WebSockets"],
     gitLink: "https://github.com/Sangram10c/AI-Digital-Twin-Platform",
-    liveLink: "https://github.com/Sangram10c/AI-Digital-Twin-Platform",
+    liveLink: "https://ai-digital-twin-eta.vercel.app/",
     featured: true,
   },
   {
