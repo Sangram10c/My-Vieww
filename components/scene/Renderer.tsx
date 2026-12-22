@@ -30,7 +30,14 @@ function Clock({ visible, setReady, setFailed, lab, timeline }: Props) {
       slow = 0;
     const interval = timeline && matchMedia("(pointer: coarse)").matches ? 1 / 32 : 1 / 65;
     function tick(time: number) {
-      if (document.hidden || time - last < interval) return;
+      // Keep the static hero visible until the intro finishes. Rendering WebGL
+      // behind the opaque overlay can queue up frames and stall the reveal.
+      if (
+        document.hidden ||
+        document.documentElement.hasAttribute("data-entering") ||
+        time - last < interval
+      )
+        return;
       if (time - last > interval * 2.25 && ticks > 4) slow++;
       if (++ticks === 55 && slow > 25) setDpr(0.85);
       last = time;

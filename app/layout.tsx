@@ -36,6 +36,20 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} ${space.variable} antialiased`}>
+        {/* Cover the first paint while the client loads. Fail open if hydration stalls. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(() => {
+              if (location.hash || window.scrollY || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+              try { if (sessionStorage.getItem("ivar.entered")) return; } catch {}
+              const root = document.documentElement;
+              root.setAttribute("data-entering", "");
+              setTimeout(() => {
+                if (root.dataset.entering === "") root.removeAttribute("data-entering");
+              }, 3000);
+            })();`,
+          }}
+        />
         <ThemeProvider attribute="class" enableSystem defaultTheme="dark">
           <StudioMotion />
           <Navbar />

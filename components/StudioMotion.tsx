@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ThemeTransition } from "./ThemeTransition";
+import { createEyes, eyesDuration } from "./scene/asciiEyes";
 
 function finePointer() {
   const cursor = document.querySelector<HTMLElement>(".follower")!;
@@ -100,29 +101,78 @@ function finePointer() {
 }
 
 function intro() {
-  if (location.hash || window.scrollY) return;
-  try {
-    if (sessionStorage.getItem("ivar.entered")) return;
-  } catch {}
-  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-  tl.set(".intro", { visibility: "visible" })
-    .from(".intro b", { yPercent: 110, duration: 0.46 })
-    .from(".intro i", { scaleX: 0, duration: 0.6 }, 0)
-    .to(".intro", { clipPath: "inset(0 0 100% 0)", duration: 0.61, ease: "power3.inOut" }, 0.46)
-    .from(".name-line > span", { yPercent: 107, opacity: 0.35, stagger: 0.02, duration: 0.6 }, 0.65)
-    .from(".hero-art", { xPercent: 6, opacity: 0, duration: 0.85, clearProps: "transform" }, 0.58)
-    .from(".topbar .wrap", { y: -22, opacity: 0, duration: 0.54 }, 0.8)
-    .from(".hero-support", { opacity: 0, y: 12, duration: 0.44, stagger: 0.04 }, 0.88)
-    .set(".intro", { visibility: "hidden" })
-    .call(() => {
-      try {
-        sessionStorage.setItem("ivar.entered", "1");
-      } catch {}
-    });
+  const root = document.documentElement;
+  if (!root.hasAttribute("data-entering")) return;
+  const overlay = document.querySelector<HTMLElement>(".intro")!;
+  const eyes = overlay.querySelector("canvas")!;
+  if (location.hash || window.scrollY) {
+    root.removeAttribute("data-entering");
+    return;
+  }
+  let draw = createEyes(eyes);
+  if (!draw) {
+    root.removeAttribute("data-entering");
+    return;
+  }
+  const tl = gsap.timeline({
+    paused: true,
+    defaults: { ease: "power3.out" },
+    onStart: () => {
+      root.dataset.entering = "playing";
+    },
+    onComplete: finish,
+  });
+  function skip() {
+    draw = undefined;
+    tl.progress(1);
+  }
+  function key(e: KeyboardEvent) {
+    if (e.key === "Escape" || e.key === "Tab") skip();
+  }
+  function cleanup() {
+    draw = undefined;
+    overlay.removeEventListener("click", skip);
+    document.removeEventListener("keydown", key);
+    window.removeEventListener("scroll", skip);
+    if (root.dataset.entering === "playing") root.removeAttribute("data-entering");
+    eyes.width = eyes.height = 0;
+  }
+  function finish() {
+    cleanup();
+    root.removeAttribute("data-entering");
+    try {
+      sessionStorage.setItem("ivar.entered", "1");
+    } catch {}
+  }
+  overlay.addEventListener("click", skip);
+  document.addEventListener("keydown", key);
+  window.addEventListener("scroll", skip, { passive: true });
+  tl.to({}, { duration: eyesDuration, onUpdate: () => draw?.(tl.time()) }, 0)
+    .from(eyes, { opacity: 0, duration: 0.35 }, 0)
+    .to(".intro i", { scaleX: 1, duration: eyesDuration, ease: "none" }, 0)
+    .addLabel("reveal", eyesDuration)
+    .to(overlay, { clipPath: "inset(50% 0 50% 0)", duration: 0.62, ease: "power3.inOut" }, "reveal")
+    .to(eyes, { opacity: 0, duration: 0.4, ease: "power2.in" }, "reveal")
+    .from(
+      ".name-line > span",
+      { yPercent: 107, opacity: 0.35, stagger: 0.013, duration: 0.48 },
+      "reveal+=0.12",
+    )
+    .from(
+      ".hero-art",
+      { xPercent: 6, opacity: 0, duration: 0.65, clearProps: "transform" },
+      "reveal+=0.1",
+    )
+    .from(".topbar .wrap", { y: -22, opacity: 0, duration: 0.43 }, "reveal+=0.19")
+    .from(".hero-support", { opacity: 0, y: 12, duration: 0.37, stagger: 0.03 }, "reveal+=0.24")
+    .set(overlay, { visibility: "hidden" }, "reveal+=0.62");
+
+  tl.timeScale(0.85).play();
+  return cleanup;
 }
 
 function choreography() {
-  intro();
+  const cleanupIntro = intro();
   const hero = gsap.timeline({
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
   });
@@ -210,6 +260,7 @@ function choreography() {
       toggleClass: "lit",
     });
   });
+  return cleanupIntro;
 }
 
 export default function StudioMotion() {
@@ -276,11 +327,15 @@ export default function StudioMotion() {
       </div>
       <div className="grain" aria-hidden />
       <div className="follower" aria-hidden />
-      <div className="intro" aria-hidden>
-        <div>
+      <div className="intro">
+        <canvas aria-hidden />
+        <div aria-hidden>
           <b>IVAR</b>
           <i />
         </div>
+        <button type="button" aria-label="Skip intro" className="mono">
+          Skip ↗
+        </button>
       </div>
       <ThemeTransition />
     </>

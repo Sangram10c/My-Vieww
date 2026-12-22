@@ -378,28 +378,69 @@ a:hover .roll > span {
   inset: 0;
   display: grid;
   place-items: center;
-  z-index: 100;
-  background: var(--bg);
+  z-index: 120;
+  background: #030305;
+  color: white;
   visibility: hidden;
-  pointer-events: none;
+  overflow: hidden;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-entering] .intro {
+    visibility: visible;
+  }
+}
+.intro canvas {
+  width: min(96vw, 110svh, 1640px);
+  aspect-ratio: 113 / 64.5;
+  user-select: none;
+  mask-image:
+    linear-gradient(to right, transparent, black 2%, black 98%, transparent),
+    linear-gradient(transparent, black 5%, black 95%, transparent);
+  mask-composite: intersect;
 }
 .intro div {
-  overflow: hidden;
-  position: relative;
+  position: absolute;
+  bottom: 6svh;
+  text-align: center;
 }
 .intro b {
   display: block;
-  font-size: clamp(50px, 8vw, 120px);
-  letter-spacing: -0.075em;
-  line-height: 1.15;
+  font-size: clamp(18px, 1.8vw, 28px);
+  letter-spacing: -0.045em;
+  margin-bottom: 8px;
 }
 .intro i {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  background: var(--ink);
-  height: 2px;
+  display: block;
+  width: 108px;
+  background: #ff3847;
+  box-shadow: 0 0 8px #ff172f80;
+  height: 1px;
+  transform: scaleX(0);
   transform-origin: left;
+}
+.intro button {
+  position: absolute;
+  right: var(--edge);
+  bottom: 6svh;
+  min-height: 44px;
+  padding: 0 10px;
+  color: #bebec9;
+}
+.intro button:hover {
+  color: white;
+}
+@media (min-width: 768px) {
+  .intro canvas {
+    width: min(90vw, calc(94svh * 113 / 64.5));
+    mask-image:
+      linear-gradient(to right, transparent, black 2%, black 98%, transparent),
+      linear-gradient(transparent, black 4%, black 84%, rgb(0 0 0 / 0.08) 96%, transparent);
+  }
+  .intro div,
+  .intro button {
+    bottom: 2svh;
+  }
 }
 .follower {
   position: fixed;
